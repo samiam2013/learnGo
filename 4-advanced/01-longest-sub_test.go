@@ -8,15 +8,13 @@ import (
 
 func Test_longestSubsequence(t *testing.T) {
 	tests := []struct {
-		name string // description of this test case
-		// Named input parameters for target function.
+		name    string // description of this test case
 		a       string
 		b       string
 		want    string
 		wantErr bool
 		err     error
 	}{
-		// TODO: Add test cases.
 		{a: "", b: "", want: "", wantErr: true, err: ErrInputStringEmpty},
 		{a: "dog", b: "cat", want: "", wantErr: false, err: nil},
 		{a: "octopus", b: "doctor", want: "octo", wantErr: false, err: nil},
@@ -54,15 +52,35 @@ func Test_ngrams(t *testing.T) {
 		l    int
 		want []string
 	}{
-		// TODO: Add test cases.
 		{s: "hello", l: 3, want: []string{"hel", "ell", "llo"}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			got := ngrams(tt.s, tt.l)
-			// TODO: update the condition below to compare got with tt.want.
 			if !reflect.DeepEqual(got, tt.want) {
 				t.Errorf("ngrams() = %v, want %v", got, tt.want)
+			}
+		})
+	}
+}
+
+func Test_bitMaskOverlap(t *testing.T) {
+	tests := []struct {
+		name string // description of this test case
+		// Named input parameters for target function.
+		s    string
+		sub  string
+		want bool
+	}{
+		{name: "found", s: "hello world", sub: "hello", want: true},
+		{name: "not found", s: "hello", sub: "nanu", want: false},
+		{name: "nanu not found", s: "hello world", sub: "nanu", want: false},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := bitMaskOverlap(tt.s, tt.sub)
+			if got != tt.want {
+				t.Errorf("bitMaskOverlap() = %v, want %v", got, tt.want)
 			}
 		})
 	}

@@ -2,6 +2,7 @@ package advanced
 
 import (
 	"errors"
+	"fmt"
 	"strings"
 )
 
@@ -49,5 +50,29 @@ func ngrams(s string, l int) []string {
 }
 
 func contains(s, sub string) bool {
+	if !bitMaskOverlap(s, sub) {
+		return false
+	}
+
 	return strings.Contains(s, sub)
+}
+
+func bitMaskOverlap(s, sub string) bool {
+	sMask := int64(0)
+	for _, b := range []byte(s) {
+		fmt.Printf("byte: %b\n", b)
+		fmt.Printf("int: %d\n", (int(b) % 64))
+		sMask = sMask | (1 << (int(b) % 64))
+		fmt.Printf("smashed byte: %b\n", sMask)
+	}
+	subMask := int64(0)
+	for _, b := range []byte(sub) {
+		subMask = subMask | (1 << (int(b) % 64))
+	}
+
+	fmt.Printf("sSmashed: %b, subSmashed %b\n", sMask, subMask)
+	if (subMask & sMask) == subMask {
+		return true
+	}
+	return false
 }
