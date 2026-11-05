@@ -57,13 +57,11 @@ func contains(s, sub string) bool {
 	return strings.Contains(s, sub)
 }
 
+// returns true if it's POSSIBLE that substring `sub` is in `s`
 func bitMaskOverlap(s, sub string) bool {
 	sMask := int64(0)
 	for _, b := range []byte(s) {
-		fmt.Printf("byte: %b\n", b)
-		fmt.Printf("int: %d\n", (int(b) % 64))
 		sMask = sMask | (1 << (int(b) % 64))
-		fmt.Printf("smashed byte: %b\n", sMask)
 	}
 	subMask := int64(0)
 	for _, b := range []byte(sub) {
