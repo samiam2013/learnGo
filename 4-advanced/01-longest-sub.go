@@ -2,8 +2,6 @@ package advanced
 
 import (
 	"errors"
-	"fmt"
-	"strings"
 )
 
 var ErrInputStringEmpty = errors.New("one or both of the input strings was empty")
@@ -54,7 +52,12 @@ func contains(s, sub string) bool {
 		return false
 	}
 
-	return strings.Contains(s, sub)
+	for i := 0; i <= (len(s) - len(sub)); i++ {
+		if sub == s[i:(i+len(sub))] {
+			return true
+		}
+	}
+	return false
 }
 
 // returns true if it's POSSIBLE that substring `sub` is in `s`
@@ -68,7 +71,6 @@ func bitMaskOverlap(s, sub string) bool {
 		subMask = subMask | (1 << (int(b) % 64))
 	}
 
-	fmt.Printf("sSmashed: %b, subSmashed %b\n", sMask, subMask)
 	if (subMask & sMask) == subMask {
 		return true
 	}
